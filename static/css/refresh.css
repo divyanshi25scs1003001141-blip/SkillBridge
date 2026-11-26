@@ -1,0 +1,20 @@
+/* =========================================================
+   refresh.css - token bridge for standalone print views.
+   ========================================================= */
+
+:root {
+    color-scheme: light;
+}
+
+.btn {
+    border-radius: var(--sb-r-sm, 8px);
+}
+.btn-primary {
+    background: var(--sb-forest, #14422d);
+    color: #fff;
+}
+.btn-outline {
+    background: var(--sb-surface, #ffffff);
+    border: 1px solid var(--sb-line-strong, #c6ccc0);
+    color: var(--sb-text, #111814);
+}

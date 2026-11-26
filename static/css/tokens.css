@@ -1,0 +1,218 @@
+/* =========================================================
+   tokens.css - SkillBridge Editorial Forest & Crimson System.
+
+   Signature 2-colour palette:
+     1. Deep Forest Green   (#14422d light / #34a867 dark)
+     2. Crisp Crimson Red   (#c41e3a light / #e63946 dark)
+   Paired with warm stone-white canvas (#f3f4f0) & crisp white cards.
+
+   Themes:
+     :root                     Editorial Stone Light (default)
+     [data-theme="dark"]       Pine Obsidian Dark
+   ========================================================= */
+
+:root {
+    color-scheme: light;
+
+    /* ---------- Two-colour brand spectrum ---------- */
+    --sb-forest: #14422d;
+    --sb-forest-deep: #0e3020;
+    --sb-forest-mid: #1d593e;
+    --sb-crimson: #c41e3a;
+    --sb-crimson-deep: #9f162e;
+
+    /* Role aliases used by charts & components */
+    --sb-navy: #111814;
+    --sb-indigo: var(--sb-forest);
+    --sb-violet: var(--sb-forest);
+    --sb-cyan: var(--sb-forest-mid);
+    --sb-mint: var(--sb-forest);
+    --sb-coral: var(--sb-crimson);
+    --sb-amber: #b45309;
+    --sb-lavender: #86efac;
+
+    /* ---------- Warm Stone Surfaces & Ink ---------- */
+    --sb-bg: #f3f4f0;
+    --sb-bg-glow-1: transparent;
+    --sb-bg-glow-2: transparent;
+    --sb-bg-glow-3: transparent;
+    --sb-surface: #ffffff;
+    --sb-surface-2: #eceee9;
+    --sb-surface-3: #e2e5de;
+    --sb-glass: rgba(20, 66, 45, 0.96);
+    --sb-line: #dfe3db;
+    --sb-line-strong: #c6ccc0;
+    --sb-text: #111814;
+    --sb-text-soft: #333e38;
+    --sb-muted: #5f6963;
+
+    /* ---------- Dedicated Sidebar & Notice Tokens ---------- */
+    --sb-sidebar-bg: #14422d;
+    --sb-sidebar-surface: rgba(255, 255, 255, 0.13);
+    --sb-sidebar-hover: rgba(255, 255, 255, 0.08);
+    --sb-sidebar-text: rgba(255, 255, 255, 0.86);
+    --sb-sidebar-muted: rgba(255, 255, 255, 0.56);
+    --sb-sidebar-line: rgba(255, 255, 255, 0.14);
+
+    --sb-banner-bg: #fef6d6;
+    --sb-banner-line: #eed98f;
+    --sb-banner-text: #594108;
+
+    /* ---------- Accents ---------- */
+    --sb-accent: var(--sb-forest);
+    --sb-accent-strong: var(--sb-forest-deep);
+    --sb-accent-soft: rgba(20, 66, 45, 0.09);
+    --sb-accent-line: rgba(20, 66, 45, 0.25);
+    --sb-crimson-soft: rgba(196, 30, 58, 0.10);
+    --sb-crimson-line: rgba(196, 30, 58, 0.28);
+    --sb-violet-ink: var(--sb-forest);
+    --sb-cyan-ink: var(--sb-crimson);
+
+    /* ---------- Semantic status ---------- */
+    --sb-ok: #15803d;
+    --sb-ok-soft: rgba(21, 128, 61, 0.11);
+    --sb-warn: #b45309;
+    --sb-warn-soft: rgba(217, 119, 6, 0.14);
+    --sb-danger: #c41e3a;
+    --sb-danger-soft: rgba(196, 30, 58, 0.10);
+    --sb-info: #14422d;
+    --sb-info-soft: rgba(20, 66, 45, 0.10);
+
+    /* ---------- Clean Editorial Gradients ---------- */
+    --sb-grad-brand: linear-gradient(135deg, #14422d 0%, #1d593e 100%);
+    --sb-grad-cta: linear-gradient(135deg, #14422d 0%, #1c573c 100%);
+    --sb-grad-hero: linear-gradient(180deg, #ffffff 0%, #fafbf9 100%);
+    --sb-grad-text: linear-gradient(95deg, #14422d 0%, #c41e3a 100%);
+    --sb-grad-mint: linear-gradient(135deg, #14422d 0%, #15803d 100%);
+    --sb-grad-warm: linear-gradient(135deg, #c41e3a 0%, #9f162e 100%);
+    --sb-grad-banner: linear-gradient(135deg, #14422d 0%, #0e3020 100%);
+
+    /* ---------- Elevation ---------- */
+    --sb-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --sb-shadow-xs: 0 1px 2px rgba(17, 24, 20, 0.05);
+    --sb-shadow-sm: 0 1px 3px rgba(17, 24, 20, 0.06), 0 1px 2px rgba(17, 24, 20, 0.04);
+    --sb-shadow-md: 0 8px 20px -12px rgba(17, 24, 20, 0.18), 0 2px 6px rgba(17, 24, 20, 0.05);
+    --sb-shadow-lg: 0 20px 44px -22px rgba(17, 24, 20, 0.25), 0 4px 14px -6px rgba(17, 24, 20, 0.08);
+    --sb-glow-accent: 0 8px 20px -10px rgba(20, 66, 45, 0.45);
+
+    /* ---------- Spacing scale ---------- */
+    --sb-space-1: 4px;
+    --sb-space-2: 8px;
+    --sb-space-3: 12px;
+    --sb-space-4: 16px;
+    --sb-space-5: 24px;
+    --sb-space-6: 32px;
+    --sb-space-7: 48px;
+    --sb-space-8: 64px;
+
+    /* ---------- Shape (crisp editorial corners) ---------- */
+    --sb-r-xs: 6px;
+    --sb-r-sm: 8px;
+    --sb-r: 10px;
+    --sb-r-lg: 12px;
+    --sb-r-xl: 16px;
+    --sb-r-pill: 999px;
+
+    /* ---------- Type ---------- */
+    --sb-font-heading: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --sb-font-body: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --sb-text-xs: 0.76rem;
+    --sb-text-sm: 0.87rem;
+    --sb-text-base: 1rem;
+    --sb-text-lg: 1.08rem;
+
+    /* ---------- Motion ---------- */
+    --sb-fast: 140ms;
+    --sb-mid: 220ms;
+    --sb-slow: 380ms;
+    --sb-ease: cubic-bezier(0.22, 0.75, 0.2, 1);
+
+    /* ---------- Layout ---------- */
+    --sb-sidebar-w: 264px;
+    --sb-sidebar-collapsed: 78px;
+    --sb-topbar-h: 64px;
+    --sb-content-max: 1320px;
+
+    /* ---------- Layers ---------- */
+    --sb-z-nav: 60;
+    --sb-z-overlay: 70;
+    --sb-z-toast: 90;
+}
+
+/* =========================================================
+   Dark theme - Pine Obsidian with Crisp Emerald & Crimson.
+   ========================================================= */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --sb-forest: #2fb36d;
+    --sb-forest-deep: #229457;
+    --sb-forest-mid: #47c782;
+    --sb-crimson: #ef4459;
+    --sb-crimson-deep: #dc2f46;
+
+    --sb-indigo: #2fb36d;
+    --sb-violet: #2fb36d;
+    --sb-cyan: #47c782;
+    --sb-mint: #2fb36d;
+    --sb-coral: #ef4459;
+    --sb-amber: #fbbf24;
+
+    --sb-bg: #090f0c;
+    --sb-bg-glow-1: transparent;
+    --sb-bg-glow-2: transparent;
+    --sb-bg-glow-3: transparent;
+    --sb-surface: #111a15;
+    --sb-surface-2: #17231c;
+    --sb-surface-3: #1e2d24;
+    --sb-glass: rgba(12, 34, 23, 0.94);
+    --sb-line: rgba(186, 210, 195, 0.13);
+    --sb-line-strong: rgba(186, 210, 195, 0.24);
+    --sb-text: #f1f6f3;
+    --sb-text-soft: #c7d4cc;
+    --sb-muted: #8a9b91;
+
+    --sb-sidebar-bg: #0c261a;
+    --sb-sidebar-surface: rgba(255, 255, 255, 0.11);
+    --sb-sidebar-hover: rgba(255, 255, 255, 0.07);
+    --sb-sidebar-text: rgba(241, 246, 243, 0.88);
+    --sb-sidebar-muted: rgba(241, 246, 243, 0.55);
+    --sb-sidebar-line: rgba(255, 255, 255, 0.12);
+
+    --sb-banner-bg: rgba(251, 191, 36, 0.12);
+    --sb-banner-line: rgba(251, 191, 36, 0.30);
+    --sb-banner-text: #fde68a;
+
+    --sb-accent: #38c176;
+    --sb-accent-strong: #52d18b;
+    --sb-accent-soft: rgba(56, 193, 118, 0.16);
+    --sb-accent-line: rgba(56, 193, 118, 0.36);
+    --sb-crimson-soft: rgba(239, 68, 89, 0.16);
+    --sb-crimson-line: rgba(239, 68, 89, 0.38);
+    --sb-violet-ink: #52d18b;
+    --sb-cyan-ink: #ef4459;
+
+    --sb-ok: #38c176;
+    --sb-ok-soft: rgba(56, 193, 118, 0.16);
+    --sb-warn: #fbbf24;
+    --sb-warn-soft: rgba(251, 191, 36, 0.16);
+    --sb-danger: #ef4459;
+    --sb-danger-soft: rgba(239, 68, 89, 0.16);
+    --sb-info: #38c176;
+    --sb-info-soft: rgba(56, 193, 118, 0.16);
+
+    --sb-grad-brand: linear-gradient(135deg, #229457 0%, #38c176 100%);
+    --sb-grad-cta: linear-gradient(135deg, #1b7a48 0%, #2fb36d 100%);
+    --sb-grad-hero: linear-gradient(180deg, #111a15 0%, #14201a 100%);
+    --sb-grad-text: linear-gradient(95deg, #52d18b 0%, #ef4459 100%);
+    --sb-grad-mint: linear-gradient(135deg, #229457 0%, #38c176 100%);
+    --sb-grad-warm: linear-gradient(135deg, #ef4459 0%, #dc2f46 100%);
+    --sb-grad-banner: linear-gradient(135deg, #0d2b1d 0%, #14422d 100%);
+
+    --sb-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --sb-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --sb-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+    --sb-shadow-md: 0 14px 28px -16px rgba(0, 0, 0, 0.65);
+    --sb-shadow-lg: 0 28px 56px -28px rgba(0, 0, 0, 0.75);
+    --sb-glow-accent: 0 10px 24px -12px rgba(47, 179, 109, 0.45);
+}
