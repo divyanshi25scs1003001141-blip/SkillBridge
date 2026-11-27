@@ -8,11 +8,23 @@ folder, which is excluded from GitHub by .gitignore.
 """
 import os
 import secrets
+import sys
+import tempfile
 from datetime import timedelta
 from pathlib import Path
 
-# The folder that contains this file (the SkillBridge project folder).
+# Read-only bundled resources (templates, static, schema.sql).
 BASE_DIR = Path(__file__).resolve().parent
+BUNDLE_DIR = Path(getattr(sys, "_MEIPASS", BASE_DIR))
+
+# Writable runtime directory (keeps data persistent in SkillBridge.exe and
+# uses /tmp on read-only serverless platforms like Vercel).
+if getattr(sys, "frozen", False):
+    DATA_DIR = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "SkillBridge"
+elif os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"):
+    DATA_DIR = Path(tempfile.gettempdir()) / "skillbridge"
+else:
+    DATA_DIR = BASE_DIR
 
 
 def load_secret_key():
@@ -21,8 +33,8 @@ def load_secret_key():
     if key_from_environment:
         return key_from_environment
 
-    instance_folder = BASE_DIR / "instance"
-    instance_folder.mkdir(exist_ok=True)
+    instance_folder = DATA_DIR / "instance"
+    instance_folder.mkdir(parents=True, exist_ok=True)
     key_file = instance_folder / "secret_key.txt"
 
     if key_file.exists():
@@ -36,18 +48,23 @@ def load_secret_key():
 
 
 class Config:
+    BUNDLE_DIR = BUNDLE_DIR
+    DATA_DIR = DATA_DIR
     SECRET_KEY = load_secret_key()
 
     # Where the SQLite database file lives (used from Phase 2 onwards).
     DATABASE = os.environ.get(
-        "DATABASE_PATH", str(BASE_DIR / "database" / "skillbridge.db")
+        "DATABASE_PATH", str(DATA_DIR / "database" / "skillbridge.db")
     )
 
     # Safer session cookies.
     SESSION_COOKIE_HTTPONLY = True       # JavaScript cannot read the cookie
     SESSION_COOKIE_SAMESITE = "Lax"      # not sent along with most cross-site requests
     # Only send the cookie over HTTPS when the app runs in production.
-    SESSION_COOKIE_SECURE = os.environ.get("SKILLBRIDGE_ENV") == "production"
+    SESSION_COOKIE_SECURE = (
+        os.environ.get("SKILLBRIDGE_ENV") == "production"
+        or bool(os.environ.get("VERCEL"))
+    )
     PERMANENT_SESSION_LIFETIME = timedelta(days=7)
 
     # Reject unexpectedly large requests. Career Studio uploads a resume or a

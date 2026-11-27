@@ -1,7 +1,7 @@
 """
 routes/main.py - the public pages anyone can visit: Home, About, Features.
 """
-from flask import Blueprint, render_template
+from flask import Blueprint, current_app, render_template, send_from_directory
 
 main_bp = Blueprint("main", __name__)
 
@@ -127,6 +127,26 @@ def about():
 @main_bp.route("/features")
 def features():
     return render_template("features.html", features=FEATURES)
+
+
+@main_bp.route("/manifest.webmanifest")
+def web_manifest():
+    """Serve the PWA web manifest with the standard manifest+json MIME type."""
+    return send_from_directory(
+        current_app.static_folder,
+        "manifest.webmanifest",
+        mimetype="application/manifest+json",
+    )
+
+
+@main_bp.route("/sw.js")
+def service_worker():
+    """Serve the PWA service worker from root scope."""
+    return send_from_directory(
+        current_app.static_folder,
+        "sw.js",
+        mimetype="application/javascript",
+    )
 
 
 @main_bp.route("/design-system")

@@ -31,7 +31,15 @@ def load_user(user_id):
 
 def create_app(test_config=None):
     """Build and return the Flask application."""
-    app = Flask(__name__)
+    instance_dir = Config.DATA_DIR / "instance"
+    instance_dir.mkdir(parents=True, exist_ok=True)
+    app = Flask(
+        __name__,
+        root_path=str(Config.BUNDLE_DIR),
+        template_folder=str(Config.BUNDLE_DIR / "templates"),
+        static_folder=str(Config.BUNDLE_DIR / "static"),
+        instance_path=str(instance_dir),
+    )
     app.config.from_object(Config)
     if test_config:
         app.config.update(test_config)
@@ -152,7 +160,11 @@ def register_error_pages(app):
         )
 
 
+# Top-level WSGI instance required by Vercel and standard WSGI servers.
+app = create_app()
+
+
 if __name__ == "__main__":
     # debug=True reloads the server when you save a file and shows detailed
     # errors. Use it only on your own computer, never on a public server.
-    create_app().run(debug=True)
+    app.run(debug=True)

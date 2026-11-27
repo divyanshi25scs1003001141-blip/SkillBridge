@@ -74,3 +74,40 @@ window.addEventListener("pageshow", function () {
         button.disabled = false;
     });
 });
+
+// Register the PWA service worker & wire the Install App button when supported.
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+}
+
+(function () {
+    var deferredPrompt = null;
+    var installButtons = function () {
+        return document.querySelectorAll("[data-install-app]");
+    };
+
+    window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        deferredPrompt = event;
+        installButtons().forEach(function (btn) {
+            btn.hidden = false;
+        });
+    });
+
+    document.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-install-app]");
+        if (!btn || !deferredPrompt) { return; }
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.finally(function () {
+            deferredPrompt = null;
+            installButtons().forEach(function (item) { item.hidden = true; });
+        });
+    });
+
+    window.addEventListener("appinstalled", function () {
+        deferredPrompt = null;
+        installButtons().forEach(function (btn) { btn.hidden = true; });
+    });
+})();
